@@ -232,4 +232,29 @@ describe('useLogin', () => {
         expect(screen.queryByText(/invalid email or password/i)).not.toBeInTheDocument();
         expect(screen.getByRole('button')).toBeEnabled();
     });
+
+    it('clears a server field error when the user edits that field', async () => {
+        mockPost.mockRejectedValue({
+            isAxiosError: true,
+            response: {
+                status: 400,
+                data: {
+                    message: 'Account locked',
+                    fieldErrors: { email: 'Account locked' },
+                },
+            },
+        });
+        const { result } = renderHook(() => useLogin(), {
+            wrapper: createHookWrapper(store),
+        });
+        fillValidFormFields(result.current);
+        await submitForm(result.current);
+        expect(result.current.errors.email).toBe('Account locked');
+        act(() => {
+            result.current.handleChange({
+                target: { name: 'email', value: 'new@example.com' },
+            } as unknown as ChangeEvent<HTMLInputElement>);
+        });
+        expect(result.current.errors.email).toBeUndefined();
+    });
 });

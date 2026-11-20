@@ -1,10 +1,10 @@
 import { type AppDispatch, type RootState, login, fetchCurrentUser } from '../../store';
-import React, { useState, useMemo, useCallback, type ChangeEvent } from 'react';
+import { useState, useCallback, type ChangeEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { loginValidationRules } from '../../validations';
+import { type SubmitHelpers, useForm } from '../useForm';
 import { useDispatch, useSelector } from 'react-redux';
-import { validateLogin } from '../../validations';
 import { type LoginRequest } from '../../types';
-import { useForm } from '../useForm';
 import { toast } from 'sonner';
 
 type LoginErrors = Partial<Record<keyof LoginRequest, string>> & {
@@ -27,42 +27,12 @@ export default function useLogin() {
     const navigate = useNavigate();
     const location = useLocation();
     const { isLoading } = useSelector((state: RootState) => state.auth);
-
-    const {
-        values,
-        errors,
-        setFieldError,
-        handleChange: formHandleChange,
-        handleBlur,
-        validateForm,
-    } = useForm<LoginRequest>({
-        initialValues: {
-            email: '',
-            password: '',
-        },
-        validate: validateLogin,
-    });
-
     const [generalError, setGeneralError] = useState<string>('');
 
-    const handleChange = useCallback(
-        (e: ChangeEvent<HTMLInputElement>) => {
-            setGeneralError('');
-            formHandleChange(e);
-        },
-        [formHandleChange]
-    );
-
-    const clientErrors = useMemo(() => validateLogin(values), [values]);
-    const isFormValid = useMemo(() => Object.keys(clientErrors).length === 0, [clientErrors]);
-
-    const handleSubmit = async (e: React.SubmitEvent) => {
-        e.preventDefault();
-        if (isLoading) return;
-        const isValid = validateForm();
-        if (!isValid || !isFormValid) {
-            return;
-        }
+    const onSubmit = async (
+        values: LoginRequest,
+        { setFormErrors }: SubmitHelpers<LoginRequest>
+    ) => {
         setGeneralError('');
         try {
             await dispatch(login(values)).unwrap();
@@ -71,13 +41,13 @@ export default function useLogin() {
             const from = (location.state as { from?: string } | null)?.from ?? '/';
             navigate(from, { replace: true });
         } catch (error: unknown) {
-            const rejected = error as { message: string; fieldErrors?: Record<string, string> };
+            const rejected = error as {
+                message: string;
+                fieldErrors?: Record<string, string>;
+            };
             const fieldErrors = rejected.fieldErrors ?? {};
-            const hasFieldErrors = Object.keys(fieldErrors).length > 0;
-            if (hasFieldErrors) {
-                Object.entries(fieldErrors).forEach(([field, msg]) => {
-                    setFieldError(field as keyof LoginRequest, msg);
-                });
+            if (Object.keys(fieldErrors).length > 0) {
+                setFormErrors(fieldErrors as Partial<Record<keyof LoginRequest, string>>);
             } else {
                 const message = rejected.message || 'Login failed';
                 setGeneralError(message);
@@ -85,6 +55,24 @@ export default function useLogin() {
             }
         }
     };
+
+    const { values, errors, isValid, handleInputChange, handleBlur, handleSubmit } =
+        useForm<LoginRequest>({
+            initialValues: {
+                email: '',
+                password: '',
+            },
+            validationRules: loginValidationRules,
+            onSubmit,
+        });
+
+    const handleChange = useCallback(
+        (e: ChangeEvent<HTMLInputElement>) => {
+            setGeneralError('');
+            handleInputChange(e);
+        },
+        [handleInputChange]
+    );
 
     const combinedErrors: LoginErrors = { ...errors, general: generalError };
 
@@ -95,6 +83,6 @@ export default function useLogin() {
         handleSubmit,
         handleChange,
         handleBlur,
-        isFormValid,
+        isFormValid: isValid,
     };
 }

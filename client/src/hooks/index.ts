@@ -1,4 +1,5 @@
 export type { UseAccountDetailsOptions, UseAccountDetailsReturn } from './useAccountDetails';
+export { useForm, type ValidationRule, type FormData, type SubmitHelpers } from './useForm';
 export { useManageTransactions } from './useManageTransactions';
 export { useTransactionModal } from './useTransactionModal';
 export { useAccountDetails } from './useAccountDetails';
@@ -10,4 +11,3 @@ export { useAccounts } from './useAccounts';
 export { useRegister } from './useRegister';
 export { useLogout } from './useLogout';
 export { useLogin } from './useLogin';
-export { useForm } from './useForm';

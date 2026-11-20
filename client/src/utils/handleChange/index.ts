@@ -1,0 +1,1 @@
+export { createFormHandlers } from './handleChange';

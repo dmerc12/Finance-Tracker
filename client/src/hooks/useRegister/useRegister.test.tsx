@@ -217,9 +217,7 @@ describe('useRegister', () => {
         renderWithProviders(<TestComponent />, store);
         await fillValidForm(user);
         await user.click(screen.getByRole('button'));
-        expect(
-            screen.getByText(/email already registered/i)
-        ).toBeInTheDocument();
+        expect(screen.getByText(/email already registered/i)).toBeInTheDocument();
         expect(screen.getByRole('button')).toBeEnabled();
         await user.type(screen.getByPlaceholderText('Email'), 'x');
         expect(screen.queryByText(/email already registed/i)).not.toBeInTheDocument();
@@ -257,5 +255,30 @@ describe('useRegister', () => {
             await user.tab();
             expect(screen.getByText(/password is required/i)).toBeInTheDocument();
         });
+    });
+
+    it('clears a server field error when the user edits that field', async () => {
+        mockPost.mockRejectedValue({
+            isAxiosError: true,
+            response: {
+                status: 400,
+                data: {
+                    message: 'Validation failed',
+                    fieldErrors: { email: 'Email already taken' },
+                },
+            },
+        });
+        const { result } = renderHook(() => useRegister(), {
+            wrapper: createHookWrapper(store),
+        });
+        fillValidFormFields(result.current);
+        await submitForm(result.current);
+        expect(result.current.errors.email).toBe('Email already taken');
+        act(() => {
+            result.current.handleChange({
+                target: { name: 'email', value: 'new@example.com' },
+            } as unknown as ChangeEvent<HTMLInputElement>);
+        });
+        expect(result.current.errors.email).toBeUndefined();
     });
 });

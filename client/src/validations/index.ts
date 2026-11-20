@@ -1,4 +1,4 @@
-import validateRegister from './validateRegister';
-import validateLogin from './validateLogin';
+import { registerValidationRules } from './registerValidationRules';
+import { loginValidationRules } from './loginValidationRules';
 
-export { validateRegister, validateLogin };
+export { registerValidationRules, loginValidationRules };

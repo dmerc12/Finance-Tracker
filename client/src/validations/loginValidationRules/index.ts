@@ -1,0 +1,1 @@
+export { loginValidationRules } from './loginValidationRules';
