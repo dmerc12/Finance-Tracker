@@ -3,6 +3,7 @@ export { useForm, type ValidationRule, type FormData, type SubmitHelpers } from 
 export { useManageTransactions } from './useManageTransactions';
 export { useTransactionModal } from './useTransactionModal';
 export { useAccountDetails } from './useAccountDetails';
+export { useDebouncedInput } from './useDebouncedInput';
 export { useManageAccounts } from './useManageAccounts';
 export { useTransactions } from './useTransactions';
 export { useAnalytics } from './useAnalytics';
