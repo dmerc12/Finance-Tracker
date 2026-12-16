@@ -1,4 +1,5 @@
 import SelectFilter from './select-filter';
+import NumberFilter from './number-filter';
 import TextFilter from './text-filter';
 
-export { TextFilter, SelectFilter };
+export { TextFilter, NumberFilter, SelectFilter };
