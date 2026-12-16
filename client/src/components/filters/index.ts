@@ -1,3 +1,4 @@
+import SelectFilter from './select-filter';
 import TextFilter from './text-filter';
 
-export default TextFilter;
+export { TextFilter, SelectFilter };
