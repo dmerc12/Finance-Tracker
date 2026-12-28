@@ -1,6 +1,7 @@
 export type { UseAccountDetailsOptions, UseAccountDetailsReturn } from './useAccountDetails';
 export { useManageTransactions } from './useManageTransactions';
 export { useTransactionModal } from './useTransactionModal';
+export { useDialog, type DialogState } from './useDialog';
 export { useAccountDetails } from './useAccountDetails';
 export { useDebouncedInput } from './useDebouncedInput';
 export { useManageAccounts } from './useManageAccounts';
