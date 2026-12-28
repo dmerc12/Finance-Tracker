@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
 import { type ComponentProps } from 'react';
-import BaseDialog from './BaseDialog';
+import BaseDialog from './BaseDialog.tsx';
 
 type Props = Partial<ComponentProps<typeof BaseDialog>>;
 
