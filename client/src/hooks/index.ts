@@ -11,3 +11,11 @@ export { useSettings } from './useSettings';
 export { useAccounts } from './useAccounts';
 export { useRegister } from './useRegister';
 export { useLogin } from './useLogin';
+export { useTable } from './useTable';
+export type {
+    TableFetcher,
+    TableFetcherParams,
+    TableFetchResult,
+    UseTableOptions,
+    UseTableReturn,
+} from './useTable';
