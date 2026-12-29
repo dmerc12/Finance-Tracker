@@ -1,8 +1,8 @@
 import { type VariantProps } from 'class-variance-authority';
 import * as TogglePrimitive from '@radix-ui/react-toggle';
-import toggleVariants from './toggleVariants';
+import toggleVariants from '../toggleVariants';
+import { cn } from '../../utils';
 import * as React from 'react';
-import { cn } from '../utils';
 
 function Toggle({
     className,

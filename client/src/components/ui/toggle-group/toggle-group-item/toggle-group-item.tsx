@@ -1,9 +1,9 @@
 import * as ToggleGroupPrimitive from '@radix-ui/react-toggle-group';
 import { type VariantProps } from 'class-variance-authority';
-import { ToggleGroupContext } from './toggle-group';
-import { toggleVariants } from '../toggle';
+import { ToggleGroupContext } from '../toggle-group/toggle-group.tsx';
+import { toggleVariants } from '../../toggle';
 import * as React from 'react';
-import { cn } from '../utils';
+import { cn } from '../../utils';
 
 function ToggleGroupItem({
     className,
